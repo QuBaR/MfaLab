@@ -1,8 +1,9 @@
 # Skriftliga motiveringar för MFA-implementation
 
 ## 1. Varför TOTP istället för SMS?
-
-I denna applikation valde jag TOTP (Time-based One-Time Password) framför SMS av flera säkerhetsskäl. TOTP är resistent mot SIM-kapning, där en angripare kan överta ett telefonnummer genom social engineering mot mobiloperatören. SMS kan också avlyssnas via SS7-protokollets sårbarheter eller fångas upp av phishing-proxyer som MITM-attackerar inloggningsflödet i realtid. TOTP-hemligheten lagras istället lokalt i authenticator-appen och genererar koder offline, vilket gör den immun mot avlyssning under överföring. Även om SMS är bättre än ingen andra faktor alls, ger TOTP betydligt starkare skydd mot moderna attackvektorer som riktar sig specifikt mot mobilnät och teleoperatörer.
+I denna applikation valde jag TOTP framför SMS eftersom TOTP inte är beroende av telefonnummer eller mobilnät och därför ger bättre skydd mot exempelvis SIM-kapning och avlyssning.
+TOTP-koder genereras lokalt i en authenticator-app och skickas inte via SMS. TOTP är däremot inte helt skyddat mot phishing, eftersom en angripare kan lura användaren att ange en aktuell kod.
+SMS är fortfarande bättre än ingen andra faktor alls, men jag valde TOTP eftersom det ger ett starkare skydd mot flera vanliga attacker.
 
 ## 2. Varför 5 försök och 15 minuters låsning?
 
@@ -10,18 +11,13 @@ Jag valde 5 misslyckade försök och 15 minuters låsning som en balans mellan s
 
 ## Sammanfattning
 
-Kombinationen av TOTP och kontolåsning skapar ett robust försvar mot moderna hot:
+Kombinationen av TOTP och kontolåsning ger flera lager av skydd:
 
-- **TOTP** skyddar mot kapning av lösenord (phishing, dataintrång, brute force)
-- **Kontolåsning** skyddar mot systematiska försök att gissa lösenord
-- **Recovery codes** ger en säker nödfallslösning om authenticator-enheten går förlorad
+TOTP innebär att ett stulet lösenord normalt inte är tillräckligt för att logga in.
+Kontolåsning begränsar upprepade försök att gissa lösenord.
+Recovery codes gör det möjligt för användaren att återfå åtkomst om authenticator-enheten förloras, förutsatt att koderna lagras och hanteras säkert.
 
-Tillsammans skapar dessa lager ett system som är både säkert och användbart.
+Tillsammans ger dessa mekanismer ett bättre skydd samtidigt som jag har försökt behålla en rimlig balans mellan säkerhet och användbarhet.
 
 ---
 
-## Referenser
-
-- [OWASP Multifactor Authentication Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Multifactor_Authentication_Cheat_Sheet.html)
-- [NIST SP 800-63B: Authentication and Lifecycle Management](https://pages.nist.gov/800-63-3/sp800-63b.html)
-- [Microsoft: Multi-factor authentication in ASP.NET Core](https://learn.microsoft.com/en-us/aspnet/core/security/authentication/mfa)
