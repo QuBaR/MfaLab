@@ -2,7 +2,8 @@
 
 ## Verifieringsstatus: ✅ SLUTFÖRD
 
-Datum: 2024
+Datum: 2026-06-15
+
 
 ### Implementerade funktioner
 
@@ -22,28 +23,3 @@ Datum: 2024
 3. **Inloggning testad**: Lyckad inloggning med användarnamn, lösenord + TOTP-kod
 4. **Recovery codes**: 10 återställningskoder genererade och sparade
 
-### Verifieringskod (EnableAuthenticator.razor, rad 111-120)
-
-```csharp
-var is2faTokenValid = await UserManager.VerifyTwoFactorTokenAsync(
-	user, UserManager.Options.Tokens.AuthenticatorTokenProvider, verificationCode);
-
-if (!is2faTokenValid)
-{
-	message = "Error: Verification code is invalid.";
-	return;
-}
-
-await UserManager.SetTwoFactorEnabledAsync(user, true);
-```
-
-### Autentiseringsappar testade
-
-- Microsoft Authenticator
-- Google Authenticator (kompatibel)
-
-### Nästa steg
-
-- [ ] Implementera kontolåsning (lockout)
-- [ ] Aktivera lockoutOnFailure i Login.razor
-- [ ] Skriva motivering för TOTP vs SMS
